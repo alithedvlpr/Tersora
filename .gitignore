@@ -1,0 +1,8 @@
+.DS_Store
+/vendor/
+/node_modules/
+*.log
+/.wp-env.override.json
+composer.lock
+package-lock.json
+/dist/

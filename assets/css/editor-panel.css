@@ -1,0 +1,19 @@
+/* Tersora "AI Summary" panel in the block editor's Post settings sidebar. */
+
+.ali-tldr-panel .components-base-control,
+.ali-tldr-panel .components-notice,
+.ali-tldr-panel .components-button {
+	margin-bottom: 12px;
+}
+
+.ali-tldr-panel .components-notice {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+.ali-tldr-panel__status,
+.ali-tldr-panel__help {
+	color: #757575;
+	font-size: 12px;
+	margin: 0 0 12px;
+}

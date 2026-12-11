@@ -1,0 +1,21 @@
+{
+	"name": "tersora",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Development tooling for Tersora (wp-env for tests, wp-scripts for JS/CSS linting). The plugin itself needs no build step.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"composer": "wp-env run tests-cli --env-cwd=wp-content/plugins/tersora composer",
+		"test:php": "wp-env run tests-cli --env-cwd=wp-content/plugins/tersora vendor/bin/phpunit",
+		"lint:php": "wp-env run tests-cli --env-cwd=wp-content/plugins/tersora vendor/bin/phpcs",
+		"make-pot": "wp-env run cli --env-cwd=wp-content/plugins/tersora wp i18n make-pot . languages/tersora.pot --exclude=tests,vendor,node_modules",
+		"lint:js": "wp-scripts lint-js assets/js blocks",
+		"lint:css": "wp-scripts lint-style \"assets/css/*.css\""
+	},
+	"devDependencies": {
+		"@wordpress/env": "^10.0.0",
+		"@wordpress/scripts": "^37.3.0"
+	}
+}

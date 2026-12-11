@@ -1,0 +1,20 @@
+# Files left out of the release zip (wp dist-archive / deploy scripts).
+/.git
+/.github
+/.wordpress-org
+/docs
+/node_modules
+/tests
+/vendor
+.distignore
+.gitignore
+.wp-env.json
+.DS_Store
+*.md
+composer.json
+composer.lock
+package.json
+package-lock.json
+phpcs.xml.dist
+phpunit.xml.dist
+/dist

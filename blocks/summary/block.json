@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tersora/summary",
+	"version": "0.1.0",
+	"title": "TL;DR Summary",
+	"category": "theme",
+	"icon": "excerpt-view",
+	"description": "Shows the AI summary of the current post, inline or behind a TL;DR button (set under Settings → Tersora).",
+	"keywords": [ "tldr", "summary", "ai", "excerpt" ],
+	"textdomain": "tersora",
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "ali-tldr-frontend",
+	"render": "file:./render.php"
+}

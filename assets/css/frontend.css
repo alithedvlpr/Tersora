@@ -1,0 +1,110 @@
+/**
+ * Tersora front-end styles.
+ *
+ * Every adjustable value comes from a CSS custom property. The plugin prints
+ * those properties from the saved settings, so this file never changes.
+ * The fallbacks below match the plugin defaults.
+ */
+
+.ali-tldr {
+	margin: 0 0 1.5em;
+}
+
+.ali-tldr--align-left {
+	text-align: left;
+}
+
+.ali-tldr--align-center {
+	text-align: center;
+}
+
+.ali-tldr--align-right {
+	text-align: right;
+}
+
+.ali-tldr__summary {
+	color: var(--ali-tldr-color, #1e1e1e);
+	background: var(--ali-tldr-bg, #f6f7f7);
+	font-family: var(--ali-tldr-font-family, inherit);
+	font-style: var(--ali-tldr-font-style, normal);
+	font-weight: var(--ali-tldr-font-weight, 400);
+	font-size: var(--ali-tldr-font-size, 1em);
+	line-height: 1.6;
+	text-align: left;
+	overflow-wrap: break-word; /* Long links or words wrap instead of spilling out on phones. */
+	padding: 1em 1.25em;
+	border-radius: 4px;
+}
+
+.ali-tldr--button .ali-tldr__summary {
+	margin-top: 0.75em;
+}
+
+/* Some themes give elements a display value that would override [hidden]. */
+.ali-tldr__summary[hidden] {
+	display: none;
+}
+
+.ali-tldr__summary p,
+.ali-tldr__summary ul {
+	margin: 0 0 0.5em;
+}
+
+.ali-tldr__summary ul {
+	padding-left: 1.25em;
+}
+
+.ali-tldr__summary > :first-child {
+	margin-top: 0;
+}
+
+.ali-tldr__summary > :last-child {
+	margin-bottom: 0;
+}
+
+.ali-tldr__heading {
+	font-weight: 700;
+	font-style: normal;
+	margin: 0 0 0.5em;
+}
+
+.ali-tldr__toggle {
+	display: inline-block;
+	background: var(--ali-tldr-btn-bg, #2271b1);
+	color: var(--ali-tldr-btn-color, #fff);
+	border: 1px solid var(--ali-tldr-btn-border, #2271b1);
+	border-radius: var(--ali-tldr-btn-radius, 4px);
+	padding: var(--ali-tldr-btn-padding, 0.5em 1.25em);
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.4;
+	cursor: pointer;
+}
+
+/* Hover styles also apply to keyboard focus. */
+.ali-tldr__toggle:hover,
+.ali-tldr__toggle:focus-visible {
+	background: var(--ali-tldr-btn-bg-hover, #135e96);
+	color: var(--ali-tldr-btn-color-hover, #fff);
+	border-color: var(--ali-tldr-btn-border-hover, #135e96);
+}
+
+.ali-tldr__toggle:focus-visible {
+	outline: 2px solid var(--ali-tldr-btn-border-hover, #135e96);
+	outline-offset: 2px;
+}
+
+/* On touch screens, keep the button at least 44px tall so it is easy to tap. */
+@media (pointer: coarse) {
+
+	.ali-tldr__toggle {
+		min-height: 44px;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.ali-tldr__toggle {
+		transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+	}
+}

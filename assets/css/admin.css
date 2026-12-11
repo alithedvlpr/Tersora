@@ -1,0 +1,44 @@
+/* Tersora settings screen. */
+
+.ali-tldr-settings .ali-tldr-tabs {
+	margin-bottom: 1em;
+}
+
+.ali-tldr-settings .ali-tldr-tabs .nav-tab {
+	cursor: pointer;
+	font-family: inherit;
+}
+
+/* Panel headings repeat the tab labels: hide them once tabs are active. */
+.ali-tldr-settings.has-tabs .ali-tldr-panel__title {
+	display: none;
+}
+
+.ali-tldr-preview {
+	max-width: 640px;
+	padding: 1.5em;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+.ali-tldr-preview h3 {
+	margin: 0 0 0.75em;
+	font-size: 0.875rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #50575e;
+}
+
+.ali-tldr-preview h3:not(:first-child) {
+	margin-top: 2em;
+}
+
+.ali-tldr-contrast-warnings .notice {
+	max-width: 640px;
+	box-sizing: border-box;
+}
+
+.ali-tldr-actions .button + .button {
+	margin-left: 0.5em;
+}

@@ -1,0 +1,666 @@
+# Copyright (C) 2026 Imran Ali
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Tersora – AI Post Summaries 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tersora\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T16:52:10+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: tersora\n"
+
+#. Plugin Name of the plugin
+#: tersora.php
+msgid "Tersora – AI Post Summaries"
+msgstr ""
+
+#. Description of the plugin
+#: tersora.php
+msgid "AI-generated TL;DR summaries for posts, shown inline or behind a \"TL;DR\" button. Built on the WordPress AI Client."
+msgstr ""
+
+#. Author of the plugin
+#: tersora.php
+msgid "Imran Ali"
+msgstr ""
+
+#: includes/class-abilities.php:41
+#: includes/class-settings.php:162
+msgid "Tersora"
+msgstr ""
+
+#: includes/class-abilities.php:42
+msgid "AI summaries (TL;DR) for posts."
+msgstr ""
+
+#: includes/class-abilities.php:57
+#: includes/class-rest.php:43
+msgid "ID of the post."
+msgstr ""
+
+#: includes/class-abilities.php:67
+msgid "Summarize post"
+msgstr ""
+
+#: includes/class-abilities.php:68
+msgid "Generates a TL;DR summary of a post with the site's AI provider and saves it to the post, replacing any existing summary. Returns the summary text. Limited to one generation per post every 30 seconds."
+msgstr ""
+
+#: includes/class-abilities.php:73
+msgid "The saved summary (plain text; lines starting with \"- \" are bullet points)."
+msgstr ""
+
+#: includes/class-abilities.php:92
+msgid "Get post summary"
+msgstr ""
+
+#: includes/class-abilities.php:93
+msgid "Returns the saved TL;DR summary of a post and its status, without calling AI."
+msgstr ""
+
+#: includes/class-abilities.php:101
+msgid "The summary text (empty if none)."
+msgstr ""
+
+#: includes/class-abilities.php:105
+msgid "When AI generated it (ISO 8601), empty if written by hand or missing."
+msgstr ""
+
+#: includes/class-abilities.php:109
+msgid "Whether the summary is hidden on the post."
+msgstr ""
+
+#: includes/class-abilities.php:113
+msgid "Whether the post changed after the summary was generated."
+msgstr ""
+
+#: includes/class-abilities.php:162
+#: includes/class-rest.php:80
+#: includes/class-summarizer.php:134
+msgid "Post not found."
+msgstr ""
+
+#: includes/class-frontend.php:232
+#: includes/class-meta-box.php:162
+#: assets/js/editor-panel.js:219
+msgid "Summary"
+msgstr ""
+
+#: includes/class-meta-box.php:40
+msgid "AI-generated TL;DR summary."
+msgstr ""
+
+#: includes/class-meta-box.php:45
+msgid "When the summary was generated (ISO 8601, UTC)."
+msgstr ""
+
+#: includes/class-meta-box.php:50
+msgid "MD5 of the post content when the summary was generated."
+msgstr ""
+
+#: includes/class-meta-box.php:55
+msgid "Hide the summary on this post."
+msgstr ""
+
+#: includes/class-meta-box.php:90
+#: assets/js/editor-panel.js:365
+msgid "AI Summary (TL;DR)"
+msgstr ""
+
+#: includes/class-meta-box.php:111
+msgid "No summary yet."
+msgstr ""
+
+#: includes/class-meta-box.php:115
+msgid "Summary written manually."
+msgstr ""
+
+#. translators: %s: date and time.
+#: includes/class-meta-box.php:122
+#, php-format
+msgid "Generated on %s, then edited by hand. Auto-generate won't replace it."
+msgstr ""
+
+#. translators: %s: date and time.
+#: includes/class-meta-box.php:128
+#, php-format
+msgid "Generated on %s"
+msgstr ""
+
+#: includes/class-meta-box.php:155
+#: assets/js/editor-panel.js:312
+msgid "Generate summary"
+msgstr ""
+
+#: includes/class-meta-box.php:155
+#: includes/class-meta-box.php:291
+#: assets/js/editor-panel.js:313
+msgid "Regenerate summary"
+msgstr ""
+
+#: includes/class-meta-box.php:164
+#: assets/js/editor-panel.js:227
+msgid "Generate a summary with AI, or write your own."
+msgstr ""
+
+#: includes/class-meta-box.php:170
+msgid "A new summary is being generated in the background. Reload this screen in a minute to see it."
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/class-meta-box.php:180
+#: assets/js/editor-panel.js:294
+#, php-format,js-format
+msgid "Automatic generation failed: %s"
+msgstr ""
+
+#: includes/class-meta-box.php:186
+#: assets/js/editor-panel.js:268
+msgid "The post has changed since this summary was generated. Regenerate it?"
+msgstr ""
+
+#: includes/class-meta-box.php:197
+#: assets/js/editor-panel.js:341
+msgid "Uses the last saved version of the post. You can edit the result before publishing."
+msgstr ""
+
+#: includes/class-meta-box.php:200
+#: assets/js/editor-panel.js:322
+msgid "No AI provider is connected."
+msgstr ""
+
+#: includes/class-meta-box.php:201
+#: includes/class-settings.php:666
+#: assets/js/editor-panel.js:328
+msgid "Connect one under Settings → Connectors."
+msgstr ""
+
+#: includes/class-meta-box.php:204
+msgid "No AI provider is connected. Ask a site administrator to connect one."
+msgstr ""
+
+#: includes/class-meta-box.php:210
+#: assets/js/editor-panel.js:352
+msgid "Hide summary on this post"
+msgstr ""
+
+#: includes/class-meta-box.php:290
+#: assets/js/editor-panel.js:247
+msgid "Generating summary…"
+msgstr ""
+
+#: includes/class-meta-box.php:292
+#: assets/js/editor-panel.js:179
+msgid "Replace the current summary with a new AI summary?"
+msgstr ""
+
+#: includes/class-meta-box.php:293
+#: assets/js/editor-panel.js:202
+msgid "Could not generate the summary. Please try again."
+msgstr ""
+
+#: includes/class-plugin.php:88
+msgid "Settings"
+msgstr ""
+
+#: includes/class-rest.php:61
+msgid "ID of the post to summarize."
+msgstr ""
+
+#: includes/class-rest.php:107
+msgid "Sorry, you are not allowed to edit the summary of this post."
+msgstr ""
+
+#: includes/class-settings.php:59
+#: includes/class-settings.php:67
+msgid "TL;DR"
+msgstr ""
+
+#: includes/class-settings.php:68
+msgid "Hide summary"
+msgstr ""
+
+#: includes/class-settings.php:88
+msgid "Inline – summary box always visible"
+msgstr ""
+
+#: includes/class-settings.php:89
+msgid "Button – summary revealed by a TL;DR button"
+msgstr ""
+
+#: includes/class-settings.php:92
+msgid "Before content (right after the title)"
+msgstr ""
+
+#: includes/class-settings.php:93
+msgid "After content"
+msgstr ""
+
+#: includes/class-settings.php:94
+msgid "Manual – block or [ali_tldr_summary] shortcode only"
+msgstr ""
+
+#. translators: %d: number of words.
+#: includes/class-settings.php:98
+#, php-format
+msgid "Short (about %d words)"
+msgstr ""
+
+#. translators: %d: number of words.
+#: includes/class-settings.php:100
+#, php-format
+msgid "Medium (about %d words)"
+msgstr ""
+
+#. translators: %d: number of words.
+#: includes/class-settings.php:102
+#, php-format
+msgid "Long (about %d words)"
+msgstr ""
+
+#: includes/class-settings.php:105
+msgid "Paragraph"
+msgstr ""
+
+#: includes/class-settings.php:106
+msgid "Bullet list"
+msgstr ""
+
+#: includes/class-settings.php:109
+msgid "Off"
+msgstr ""
+
+#: includes/class-settings.php:110
+msgid "Generate when publishing (if summary is missing)"
+msgstr ""
+
+#: includes/class-settings.php:111
+msgid "Generate when publishing and when content changes"
+msgstr ""
+
+#: includes/class-settings.php:114
+msgid "Normal"
+msgstr ""
+
+#: includes/class-settings.php:115
+msgid "Italic"
+msgstr ""
+
+#: includes/class-settings.php:118
+msgid "400 – Regular"
+msgstr ""
+
+#: includes/class-settings.php:119
+msgid "500 – Medium"
+msgstr ""
+
+#: includes/class-settings.php:120
+msgid "600 – Semi-bold"
+msgstr ""
+
+#: includes/class-settings.php:121
+msgid "700 – Bold"
+msgstr ""
+
+#: includes/class-settings.php:124
+msgid "Theme font (inherit)"
+msgstr ""
+
+#: includes/class-settings.php:125
+msgid "System sans-serif"
+msgstr ""
+
+#: includes/class-settings.php:126
+msgid "Serif"
+msgstr ""
+
+#: includes/class-settings.php:127
+msgid "Monospace"
+msgstr ""
+
+#: includes/class-settings.php:130
+msgid "Left"
+msgstr ""
+
+#: includes/class-settings.php:131
+msgid "Center"
+msgstr ""
+
+#: includes/class-settings.php:132
+msgid "Right"
+msgstr ""
+
+#: includes/class-settings.php:135
+msgid "Small"
+msgstr ""
+
+#: includes/class-settings.php:136
+msgid "Medium"
+msgstr ""
+
+#: includes/class-settings.php:137
+msgid "Large"
+msgstr ""
+
+#: includes/class-settings.php:149
+msgid "General"
+msgstr ""
+
+#: includes/class-settings.php:150
+msgid "Summary style"
+msgstr ""
+
+#: includes/class-settings.php:151
+msgid "Button style"
+msgstr ""
+
+#: includes/class-settings.php:152
+msgid "Preview"
+msgstr ""
+
+#: includes/class-settings.php:161
+msgid "Tersora Settings"
+msgstr ""
+
+#: includes/class-settings.php:186
+msgid "Display"
+msgstr ""
+
+#: includes/class-settings.php:187
+msgid "AI summary"
+msgstr ""
+
+#: includes/class-settings.php:190
+msgid "Summary box"
+msgstr ""
+
+#: includes/class-settings.php:193
+msgid "Button text & layout"
+msgstr ""
+
+#: includes/class-settings.php:194
+msgid "Button colors"
+msgstr ""
+
+#: includes/class-settings.php:250
+msgid "Display mode"
+msgstr ""
+
+#: includes/class-settings.php:254
+msgid "Placement"
+msgstr ""
+
+#: includes/class-settings.php:256
+msgid "Also used for the inline box position."
+msgstr ""
+
+#: includes/class-settings.php:259
+msgid "Enabled post types"
+msgstr ""
+
+#: includes/class-settings.php:263
+msgid "Summary length"
+msgstr ""
+
+#: includes/class-settings.php:265
+msgid "About 1–2, 3–4 or 5–6 sentences or bullet points. Short posts get a shorter summary, so it is never more than about a third of the post."
+msgstr ""
+
+#: includes/class-settings.php:268
+msgid "Output format"
+msgstr ""
+
+#: includes/class-settings.php:272
+msgid "Auto-generate summary"
+msgstr ""
+
+#: includes/class-settings.php:274
+msgid "Runs in the background after you save. Summaries you wrote or edited yourself are never replaced."
+msgstr ""
+
+#: includes/class-settings.php:277
+msgid "Heading label"
+msgstr ""
+
+#: includes/class-settings.php:281
+msgid "Text color"
+msgstr ""
+
+#: includes/class-settings.php:285
+msgid "Background color"
+msgstr ""
+
+#: includes/class-settings.php:289
+msgid "Font style"
+msgstr ""
+
+#: includes/class-settings.php:293
+msgid "Font weight"
+msgstr ""
+
+#: includes/class-settings.php:297
+msgid "Font size"
+msgstr ""
+
+#: includes/class-settings.php:299
+msgid "A number followed by px, rem or em. 1em (the default) matches the size of the post text; 16px or 1rem stays the same in every theme."
+msgstr ""
+
+#: includes/class-settings.php:302
+msgid "Font family"
+msgstr ""
+
+#: includes/class-settings.php:304
+msgid "System fonts only – nothing is loaded from external servers."
+msgstr ""
+
+#: includes/class-settings.php:307
+msgid "Button label"
+msgstr ""
+
+#: includes/class-settings.php:311
+msgid "Expanded label"
+msgstr ""
+
+#: includes/class-settings.php:313
+msgid "Shown on the button while the summary is open."
+msgstr ""
+
+#: includes/class-settings.php:316
+msgid "Alignment"
+msgstr ""
+
+#: includes/class-settings.php:320
+msgid "Border radius (px)"
+msgstr ""
+
+#: includes/class-settings.php:326
+msgid "Padding"
+msgstr ""
+
+#: includes/class-settings.php:330
+msgid "Background"
+msgstr ""
+
+#: includes/class-settings.php:334
+msgid "Text"
+msgstr ""
+
+#: includes/class-settings.php:338
+msgid "Border"
+msgstr ""
+
+#: includes/class-settings.php:342
+msgid "Background (hover & focus)"
+msgstr ""
+
+#: includes/class-settings.php:346
+msgid "Text (hover & focus)"
+msgstr ""
+
+#: includes/class-settings.php:350
+msgid "Border (hover & focus)"
+msgstr ""
+
+#: includes/class-settings.php:482
+msgid "Settings reset to defaults."
+msgstr ""
+
+#: includes/class-settings.php:490
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-settings.php:523
+msgid "Font size must be a number followed by px, rem or em. The default was used instead."
+msgstr ""
+
+#: includes/class-settings.php:533
+msgid "No post types are enabled, so summaries will not appear anywhere."
+msgstr ""
+
+#. translators: 1: color pair name, 2: contrast ratio, 3: minimum ratio.
+#: includes/class-settings.php:553
+#, php-format
+msgid "Low contrast for %1$s: %2$s:1 (aim for at least %3$s:1)."
+msgstr ""
+
+#: includes/class-settings.php:574
+msgid "summary text on its background"
+msgstr ""
+
+#: includes/class-settings.php:579
+msgid "button text"
+msgstr ""
+
+#: includes/class-settings.php:584
+msgid "button text on hover & focus"
+msgstr ""
+
+#: includes/class-settings.php:665
+msgid "No AI provider is connected, so summaries cannot be generated yet."
+msgstr ""
+
+#: includes/class-settings.php:672
+msgid "Tersora settings"
+msgstr ""
+
+#: includes/class-settings.php:703
+msgid "Save Changes"
+msgstr ""
+
+#: includes/class-settings.php:705
+msgid "Reset all Tersora settings to their defaults?"
+msgstr ""
+
+#: includes/class-settings.php:706
+msgid "Reset to defaults"
+msgstr ""
+
+#: includes/class-settings.php:719
+msgid "WordPress 7.0 adds a built-in AI Client, so plugins can call any connected AI provider through one API. Site owners manage keys under Settings → Connectors."
+msgstr ""
+
+#: includes/class-settings.php:721
+msgid "Changes show here instantly. Save to apply them to your site."
+msgstr ""
+
+#. translators: 1: color pair name, 2: minimum ratio.
+#: includes/class-settings.php:730
+#, php-format
+msgid "Low contrast for %1$s (aim for at least %2$s:1)."
+msgstr ""
+
+#: includes/class-settings.php:742
+msgid "Inline mode"
+msgstr ""
+
+#: includes/class-settings.php:750
+msgid "Button mode"
+msgstr ""
+
+#. translators: %d: number of seconds.
+#: includes/class-summarizer.php:73
+#, php-format
+msgid "Please wait %d second before generating again."
+msgid_plural "Please wait %d seconds before generating again."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: error message from the AI provider.
+#: includes/class-summarizer.php:114
+#, php-format
+msgid "The AI provider returned an error: %s"
+msgstr ""
+
+#: includes/class-summarizer.php:139
+msgid "Summaries are not enabled for this post type."
+msgstr ""
+
+#. translators: %d: minimum number of characters.
+#: includes/class-summarizer.php:148
+#, php-format
+msgid "This post is too short to summarize. Save at least %d characters of text first."
+msgstr ""
+
+#: includes/class-summarizer.php:178
+msgid "AI text generation is not available. Connect a provider under Settings → Connectors, or check whether AI is disabled on this site."
+msgstr ""
+
+#: includes/class-summarizer.php:195
+msgid "The AI provider returned an empty summary. Please try again."
+msgstr ""
+
+#: assets/js/editor-panel.js:221
+msgid "Lines starting with \"- \" become a bullet list."
+msgstr ""
+
+#: assets/js/editor-panel.js:256
+msgid "A new summary is being generated in the background…"
+msgstr ""
+
+#: blocks/summary/index.js:26
+msgid "TL;DR Summary"
+msgstr ""
+
+#: blocks/summary/index.js:28
+msgid "This post has no summary to show yet. Generate or write one in the \"AI Summary\" box, untick \"Hide summary\", then save the post."
+msgstr ""
+
+#: blocks/summary/index.js:32
+msgid "The AI summary of the current post will appear here."
+msgstr ""
+
+#: blocks/summary/block.json
+msgctxt "block title"
+msgid "TL;DR Summary"
+msgstr ""
+
+#: blocks/summary/block.json
+msgctxt "block description"
+msgid "Shows the AI summary of the current post, inline or behind a TL;DR button (set under Settings → Tersora)."
+msgstr ""
+
+#: blocks/summary/block.json
+msgctxt "block keyword"
+msgid "tldr"
+msgstr ""
+
+#: blocks/summary/block.json
+msgctxt "block keyword"
+msgid "summary"
+msgstr ""
+
+#: blocks/summary/block.json
+msgctxt "block keyword"
+msgid "ai"
+msgstr ""
+
+#: blocks/summary/block.json
+msgctxt "block keyword"
+msgid "excerpt"
+msgstr ""

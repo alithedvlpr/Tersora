@@ -1,0 +1,22 @@
+<wpml-config>
+	<!--
+	Per-post data. A translation starts without a summary, so Generate (or auto-generate)
+	writes one in the translation's own language. "Hide" is copied once, then set per language.
+	-->
+	<custom-fields>
+		<custom-field action="ignore">_ali_tldr_summary</custom-field>
+		<custom-field action="copy-once">_ali_tldr_hidden</custom-field>
+		<custom-field action="ignore">_ali_tldr_generated_at</custom-field>
+		<custom-field action="ignore">_ali_tldr_content_hash</custom-field>
+		<custom-field action="ignore">_ali_tldr_ai_hash</custom-field>
+		<custom-field action="ignore">_ali_tldr_error</custom-field>
+	</custom-fields>
+	<!-- Labels typed on Settings → Tersora, shown to visitors. -->
+	<admin-texts>
+		<key name="ali_tldr_settings">
+			<key name="label" />
+			<key name="btn_label" />
+			<key name="btn_label_expanded" />
+		</key>
+	</admin-texts>
+</wpml-config>
