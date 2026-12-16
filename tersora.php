@@ -1,6 +1,7 @@
 <?php
 /**
  * Plugin Name:       Tersora – AI Post Summaries
+ * Plugin URI:        https://wordpress.org/plugins/tersora/
  * Description:       AI-generated TL;DR summaries for posts, shown inline or behind a "TL;DR" button. Built on the WordPress AI Client.
  * Version:           0.1.0
  * Requires at least: 7.0

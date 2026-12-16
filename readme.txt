@@ -1,6 +1,6 @@
 === Tersora – AI Post Summaries ===
 Contributors: alithewpdev
-Tags: ai, summary, tldr, excerpt, abilities
+Tags: ai, summary, tldr, summarize, artificial intelligence
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -8,7 +8,7 @@ Stable tag: 0.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-AI-written TL;DR summaries for your posts, shown inline or behind a "TL;DR" button. Built on the WordPress AI Client.
+AI-generated TL;DR summaries for your posts, shown inline or behind a "TL;DR" button. Built on the WordPress AI Client.
 
 == Description ==
 
@@ -91,9 +91,13 @@ Yes. All texts are translatable (text domain `tersora`, template in `languages/t
 
 = Can I choose the AI model? =
 
-By default your provider picks a model. Developers can set preferences with the `ali_tldr_model_preferences` filter (see below); unknown models are ignored.
+By default your provider picks a model. Developers can set preferences with the `ali_tldr_model_preferences` filter (see Developers in the Details tab); unknown models are ignored.
 
-= For developers: hooks =
+== Developers ==
+
+Tersora is developed in the open on GitHub: [github.com/alithedvlpr/Tersora](https://github.com/alithedvlpr/Tersora). Bug reports and pull requests are welcome there.
+
+= Hooks =
 
 * `ali_tldr_system_instruction` (filter) – the instruction sent to the AI. Args: `$instruction`, `$settings`.
 * `ali_tldr_model_preferences` (filter) – preferred model IDs, best first. Default: empty.
@@ -101,7 +105,7 @@ By default your provider picks a model. Developers can set preferences with the 
 * `ali_tldr_summary_generated` (action) – after a summary is saved. Args: `$post_id`, `$summary`.
 * `ali_tldr_generate_summary( $post_id )` – generate and save a summary from PHP.
 
-= For developers: abilities =
+= Abilities =
 
 * `tersora/summarize-post` – input `{ "post_id": 123 }`, returns the saved summary. REST: `POST /wp-json/wp-abilities/v1/abilities/tersora/summarize-post/run`.
 * `tersora/get-summary` – read-only; returns `summary`, `generated_at`, `hidden`, `stale`. REST: `GET …/tersora/get-summary/run?input[post_id]=123`.
