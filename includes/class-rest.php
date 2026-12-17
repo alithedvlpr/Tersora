@@ -51,6 +51,24 @@ class Rest {
 
 		register_rest_route(
 			self::ROUTE_NAMESPACE,
+			'/progress',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'progress' ),
+				'permission_callback' => array( $this, 'can_generate' ),
+				'args'                => array(
+					'post_id' => array(
+						'description' => __( 'ID of the post.', 'tersora' ),
+						'type'        => 'integer',
+						'minimum'     => 1,
+						'required'    => true,
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::ROUTE_NAMESPACE,
 			'/generate',
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
@@ -92,6 +110,19 @@ class Rest {
 	}
 
 	/**
+	 * What a running generation is doing right now, e.g. "Asking … for a
+	 * summary…". The editor checks this while it waits for the summary.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response
+	 */
+	public function progress( $request ) {
+		return rest_ensure_response(
+			array( 'message' => Summarizer::get_progress( (int) $request['post_id'] ) )
+		);
+	}
+
+	/**
 	 * Only users who can edit this post may generate its summary.
 	 *
 	 * @param \WP_REST_Request $request Request.
@@ -128,6 +159,7 @@ class Rest {
 				'summary'      => $summary,
 				'generated_at' => (string) get_post_meta( $post_id, '_ali_tldr_generated_at', true ),
 				'status'       => Meta_Box::status_text( $post_id ),
+				'note'         => Summarizer::length_note( get_post( $post_id ) ),
 			)
 		);
 	}

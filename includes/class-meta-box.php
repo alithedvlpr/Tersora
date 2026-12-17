@@ -187,6 +187,7 @@ class Meta_Box {
 			<?php endif; ?>
 
 			<div class="ali-tldr-meta__error notice notice-error inline" hidden><p></p></div>
+			<div class="ali-tldr-meta__note notice notice-info inline" hidden><p></p></div>
 
 			<p>
 				<button type="button" class="button ali-tldr-meta__generate"<?php disabled( ! $ai_ready ); ?>><?php echo esc_html( $btn_label ); ?></button>
@@ -285,8 +286,9 @@ class Meta_Box {
 			'ali-tldr-meta-box',
 			'window.aliTldrMetaBox = ' . wp_json_encode(
 				array(
-					'path' => '/' . Rest::ROUTE_NAMESPACE . '/generate',
-					'i18n' => array(
+					'path'         => '/' . Rest::ROUTE_NAMESPACE . '/generate',
+					'progressPath' => '/' . Rest::ROUTE_NAMESPACE . '/progress',
+					'i18n'         => array(
 						'generating'   => __( 'Generating summary…', 'tersora' ),
 						'regenerate'   => __( 'Regenerate summary', 'tersora' ),
 						'confirm'      => __( 'Replace the current summary with a new AI summary?', 'tersora' ),

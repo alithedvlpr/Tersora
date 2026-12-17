@@ -18,3 +18,4 @@ package-lock.json
 phpcs.xml.dist
 phpunit.xml.dist
 /dist
+.phpunit.result.cache

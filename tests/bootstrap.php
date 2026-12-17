@@ -17,6 +17,12 @@ tests_add_filter(
 	'muplugins_loaded',
 	static function () {
 		require dirname( __DIR__ ) . '/tersora.php';
+		// The Google provider (see .wp-env.json) lets tests run the whole AI
+		// path with faked HTTP answers. Tests that need it skip without it.
+		$provider = WP_PLUGIN_DIR . '/ai-provider-for-google/plugin.php';
+		if ( file_exists( $provider ) ) {
+			require $provider;
+		}
 	}
 );
 

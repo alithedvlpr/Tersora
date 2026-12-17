@@ -7,7 +7,9 @@
  * - The summary and "Hide" are saved with the post (they are post meta, so
  *   editing them enables the editor's Save button like any other change).
  * - Generate asks the server (REST route tersora/v1/generate) for a new AI
- *   summary. wp.apiFetch adds the login nonce automatically.
+ *   summary. wp.apiFetch adds the login nonce automatically. While it waits,
+ *   it asks tersora/v1/progress every 1.5 seconds and shows what is happening
+ *   ("Asking … for a summary…", "… is busy right now. Trying …").
  * - After each save it asks the server for the summary's status. If
  *   auto-generate is working in the background, it checks every few seconds
  *   and shows the new summary when it's ready.
@@ -37,6 +39,7 @@
 	const PANEL = 'tersora/' + PANEL_NAME; // How the editor identifies the panel: "<plugin>/<panel>".
 	const POLL_MS = 4000;
 	const POLL_MAX = 30; // Stop checking for a background summary after ~2 minutes.
+	const PROGRESS_MS = 1500;
 
 	function SummaryPanel() {
 		const post = useSelect( function ( select ) {
@@ -59,6 +62,12 @@
 		const errorState = useState( '' );
 		const error = errorState[ 0 ];
 		const setError = errorState[ 1 ];
+		const progressState = useState( '' ); // What the server is doing now.
+		const progress = progressState[ 0 ];
+		const setProgress = progressState[ 1 ];
+		const noteState = useState( '' ); // E.g. why the summary is shorter.
+		const note = noteState[ 0 ];
+		const setNote = noteState[ 1 ];
 		const wasSaving = useRef( false );
 		const polls = useRef( 0 );
 
@@ -186,12 +195,29 @@
 			}
 			setBusy( true );
 			setError( '' );
+			setNote( '' );
+			setProgress( '' );
+
+			// Ask what the server is doing every 1.5 seconds until it answers.
+			const progressTimer = setInterval( function () {
+				wp.apiFetch( {
+					path: '/tersora/v1/progress?post_id=' + post.id,
+				} )
+					.then( function ( data ) {
+						if ( data && data.message ) {
+							setProgress( data.message );
+						}
+					} )
+					.catch( function () {} );
+			}, PROGRESS_MS );
+
 			wp.apiFetch( {
 				path: '/tersora/v1/generate',
 				method: 'POST',
 				data: { post_id: post.id },
 			} )
 				.then( function ( response ) {
+					setNote( response.note || '' );
 					return showSavedSummary( response.summary ).then(
 						loadStatus
 					);
@@ -206,6 +232,8 @@
 					);
 				} )
 				.then( function () {
+					clearInterval( progressTimer );
+					setProgress( '' );
 					setBusy( false );
 				} );
 		}
@@ -244,7 +272,25 @@
 						className: 'ali-tldr-panel__status',
 						role: 'status',
 					},
-					busy ? __( 'Generating summary…', 'tersora' ) : info.status
+					busy
+						? progress || __( 'Generating summary…', 'tersora' )
+						: info.status
+				)
+			);
+		}
+		if ( note && ! busy ) {
+			children.push(
+				el(
+					components.Notice,
+					{
+						key: 'note',
+						status: 'info',
+						isDismissible: true,
+						onRemove() {
+							setNote( '' );
+						},
+					},
+					note
 				)
 			);
 		}

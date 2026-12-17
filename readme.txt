@@ -4,7 +4,7 @@ Tags: ai, summary, tldr, summarize, artificial intelligence
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,7 +91,7 @@ Yes. All texts are translatable (text domain `tersora`, template in `languages/t
 
 = Can I choose the AI model? =
 
-By default your provider picks a model. Developers can set preferences with the `ali_tldr_model_preferences` filter (see Developers in the Details tab); unknown models are ignored.
+By default Tersora uses a small, fast model from your provider (a short summary doesn't need a large one). If a model is busy, out of quota or retired, it tries the next one and remembers the one that works. Developers can set preferences with the `ali_tldr_model_preferences` filter (see Developers in the Details tab); unknown models are ignored.
 
 == Developers ==
 
@@ -122,10 +122,22 @@ Both require permission to edit the post.
 
 == Changelog ==
 
+= 0.1.1 =
+* Fix: when the AI provider picks a model that has been retired or is not available to your account (for example a "404 Not Found" or "model is no longer available" error), Tersora now tries the provider's other models (smaller, cheaper ones first) and remembers the one that works.
+* Fix: summaries from "thinking" models (for example Gemini Flash) were cut off after a few words. Tersora now leaves room for the model's reasoning, asks once more if an answer is still cut off, and never saves a cut-off summary.
+* Fix: when a model is busy ("high demand", 503), too slow or out of quota, Tersora tries the provider's other models instead of failing. Small, fast models are tried first, a model that fails is skipped for 15 minutes (30 days if it was retired), and the model that worked is tried first next time. One generation never takes more than about 50 seconds.
+* New: while a summary is being generated, the editor shows what is happening, for example "Asking gemini-3.5-flash-lite for a summary…" or "… is busy right now. Trying …".
+* New: errors are explained in plain words (busy model, usage limit or quota, wrong API key, no credit, no answer in time, safety filter), followed by the provider's own message.
+* New: when a short post gets a shorter summary than the length setting asks for, the editor says why.
+* Fix: a post title repeated by the AI at the start of the summary is removed.
+
 = 0.1.0 =
 * First release: AI Summary (TL;DR) panel in the editor sidebar, inline and button display, placements, shortcode, block, styling settings, auto-generate (off, on publish, or on publish and content changes), Abilities API.
 
 == Upgrade Notice ==
+
+= 0.1.1 =
+Fixes summaries failing or cut off with some AI models (retired, busy or "thinking" models).
 
 = 0.1.0 =
 First release.

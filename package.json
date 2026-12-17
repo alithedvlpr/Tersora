@@ -1,6 +1,6 @@
 {
 	"name": "tersora",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"private": true,
 	"description": "Development tooling for Tersora (wp-env for tests, wp-scripts for JS/CSS linting). The plugin itself needs no build step.",
 	"license": "GPL-2.0-or-later",

@@ -70,6 +70,9 @@ class Test_Ali_Tldr_Summarizer extends WP_UnitTestCase {
 	public function test_clean_output() {
 		$this->assertSame( 'Plain.', Tersora\Summarizer::clean_output( 'TL;DR: "Plain."' ) );
 		$this->assertSame( "- One\n- Two\n- Three", Tersora\Summarizer::clean_output( "* **One**\n• Two\n- Three" ) );
+		// A repeated post title as the first line is removed.
+		$this->assertSame( 'The summary.', Tersora\Summarizer::clean_output( "**Hello world!**\n\nThe summary.", 'Hello world!' ) );
+		$this->assertSame( "Hello world!\nThe summary.", Tersora\Summarizer::clean_output( "Hello world!\nThe summary.", 'Another title' ) );
 	}
 
 	public function test_system_instruction_follows_settings() {
@@ -104,6 +107,32 @@ class Test_Ali_Tldr_Summarizer extends WP_UnitTestCase {
 		$this->assertSame( 'long', Tersora\Summarizer::effective_length( 'long', str_repeat( '日本語の文章です。', 250 ) ) );
 	}
 
+	public function test_retired_or_unknown_model_is_detected() {
+		$retired = new WP_Error( 'x', 'Not Found (404) - This model models/gemini-4-argon is no longer available to new users.', array( 'status' => 404 ) );
+		$this->assertTrue( Tersora\Summarizer::is_model_unavailable( $retired ) );
+		$this->assertTrue( Tersora\Summarizer::is_model_unavailable( new WP_Error( 'x', 'The model `old-model` does not exist.', array( 'status' => 400 ) ) ) );
+
+		// Other failures must not trigger a retry with other models.
+		$this->assertFalse( Tersora\Summarizer::is_model_unavailable( new WP_Error( 'x', 'Quota exceeded.', array( 'status' => 429 ) ) ) );
+		$this->assertFalse( Tersora\Summarizer::is_model_unavailable( new WP_Error( 'x', 'API key not valid.', array( 'status' => 400 ) ) ) );
+		$this->assertFalse( Tersora\Summarizer::is_model_unavailable( 'A summary.' ) );
+	}
+
+	public function test_fallback_tries_cheap_models_first() {
+		$this->assertSame(
+			array( 'gemini-4-flash-lite', 'gemini-4-flash', 'gemini-4-carbon', 'gemini-4-pro' ),
+			Tersora\Summarizer::cheapest_first( array( 'gemini-4-pro', 'gemini-4-carbon', 'gemini-4-flash', 'gemini-4-flash-lite' ) )
+		);
+		$this->assertSame(
+			array( 'gemini-3.5-flash', 'gemma-4-31b-it', 'gemini-2.5-pro', 'gemini-3.1-flash-image', 'lyria-4' ),
+			Tersora\Summarizer::cheapest_first( array( 'gemini-3.1-flash-image', 'lyria-4', 'gemini-2.5-pro', 'gemma-4-31b-it', 'gemini-3.5-flash' ) )
+		);
+		$this->assertTrue( Tersora\Summarizer::is_quota_error( new WP_Error( 'x', 'Quota exceeded.', array( 'status' => 429 ) ) ) );
+		$this->assertFalse( Tersora\Summarizer::is_quota_error( new WP_Error( 'x', 'Not Found.', array( 'status' => 404 ) ) ) );
+		$this->assertTrue( Tersora\Summarizer::is_busy( new WP_Error( 'x', 'This model is currently experiencing high demand.', array( 'status' => 503 ) ) ) );
+		$this->assertFalse( Tersora\Summarizer::is_busy( new WP_Error( 'x', 'Quota exceeded.', array( 'status' => 429 ) ) ) );
+	}
+
 	public function test_provider_error_is_shortened() {
 		$error = Tersora\Summarizer::provider_error( new WP_Error( 'x', "Quota exceeded.\nLong details\nMore", array( 'status' => 429 ) ) );
 		$this->assertSame( 'ali_tldr_provider_error', $error->get_error_code() );
@@ -111,29 +140,62 @@ class Test_Ali_Tldr_Summarizer extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'Long details', $error->get_error_message() );
 	}
 
-	public function test_generate_saves_meta_with_faked_provider() {
-		if ( ! Tersora\Settings::ai_available() ) {
-			$this->markTestSkipped( 'No AI provider connected in this environment.' );
+	public function test_provider_errors_are_explained_in_plain_words() {
+		$cases = array(
+			'busy right now'             => new WP_Error( 'x', 'High demand.', array( 'status' => 503 ) ),
+			'usage limit was reached'    => new WP_Error( 'x', 'Too Many Requests.', array( 'status' => 429 ) ),
+			'did not accept the API key' => new WP_Error( 'x', 'Unauthorized.', array( 'status' => 401 ) ),
+			'no credit or billing'       => new WP_Error( 'x', 'Your credit balance is too low.', array( 'status' => 400 ) ),
+			'no longer available'        => new WP_Error( 'x', 'Model not found.', array( 'status' => 404 ) ),
+			'temporary problem'          => new WP_Error( 'x', 'Internal error.', array( 'status' => 500 ) ),
+			'could not be reached'       => new WP_Error( 'http_request_failed', 'cURL error 28: Operation timed out.' ),
+		);
+		foreach ( $cases as $expected => $error ) {
+			$this->assertStringContainsString( $expected, Tersora\Summarizer::provider_error( $error )->get_error_message() );
 		}
-		$fake = static function () {
-			$body = array(
-				'candidates'    => array(
-					array(
-						'content'      => array(
-							// Gemini sometimes splits one answer into several parts.
-							'parts' => array( array( 'text' => 'Summary: "Fake sum' ), array( 'text' => 'mary."' ) ),
-							'role'  => 'model',
+		// Our own errors pass through unchanged.
+		$own = new WP_Error( 'ali_tldr_too_short', 'Too short.' );
+		$this->assertSame( $own, Tersora\Summarizer::provider_error( $own ) );
+	}
+
+	public function test_length_note_explains_a_shorter_summary() {
+		update_option( 'ali_tldr_settings', array_merge( ali_tldr_get_settings(), array( 'length' => 'medium' ) ) );
+		$short = self::factory()->post->create( array( 'post_content' => str_repeat( 'Word ', 120 ) ) );
+		$long  = self::factory()->post->create( array( 'post_content' => str_repeat( 'Word ', 400 ) ) );
+
+		$this->assertStringContainsString( 'about 30 words instead of 60', Tersora\Summarizer::length_note( get_post( $short ) ) );
+		$this->assertSame( '', Tersora\Summarizer::length_note( get_post( $long ) ) );
+	}
+
+	public function test_generate_saves_meta_with_faked_provider() {
+		$fake = static function ( $pre, $args, $url ) {
+			$body = false === strpos( $url, ':generateContent' )
+				? array(
+					'models' => array(
+						array(
+							'name'                       => 'models/gemini-3.5-flash',
+							'supportedGenerationMethods' => array( 'generateContent' ),
 						),
-						'finishReason' => 'STOP',
-						'index'        => 0,
 					),
-				),
-				'usageMetadata' => array(
-					'promptTokenCount'     => 1,
-					'candidatesTokenCount' => 1,
-					'totalTokenCount'      => 2,
-				),
-			);
+				)
+				: array(
+					'candidates'    => array(
+						array(
+							'content'      => array(
+								// Gemini sometimes splits one answer into several parts.
+								'parts' => array( array( 'text' => 'Summary: "Fake sum' ), array( 'text' => 'mary."' ) ),
+								'role'  => 'model',
+							),
+							'finishReason' => 'STOP',
+							'index'        => 0,
+						),
+					),
+					'usageMetadata' => array(
+						'promptTokenCount'     => 1,
+						'candidatesTokenCount' => 1,
+						'totalTokenCount'      => 2,
+					),
+				);
 			return array(
 				'headers'  => array( 'content-type' => 'application/json' ),
 				'body'     => wp_json_encode( $body ),
@@ -145,10 +207,14 @@ class Test_Ali_Tldr_Summarizer extends WP_UnitTestCase {
 				'filename' => null,
 			);
 		};
-		add_filter( 'pre_http_request', $fake );
+		add_filter( 'pre_http_request', $fake, 10, 3 );
+		if ( ! Tersora\Settings::ai_available() ) {
+			remove_filter( 'pre_http_request', $fake, 10 );
+			$this->markTestSkipped( 'No AI provider connected in this environment.' );
+		}
 		$id     = $this->long_post();
 		$result = Tersora\Summarizer::generate( $id );
-		remove_filter( 'pre_http_request', $fake );
+		remove_filter( 'pre_http_request', $fake, 10 );
 
 		$this->assertSame( 'Fake summary.', $result );
 		$this->assertSame( 'Fake summary.', get_post_meta( $id, '_ali_tldr_summary', true ) );

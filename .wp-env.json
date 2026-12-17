@@ -5,5 +5,13 @@
 	"config": {
 		"WP_DEBUG": true,
 		"SCRIPT_DEBUG": true
+	},
+	"env": {
+		"tests": {
+			"plugins": [ ".", "https://downloads.wordpress.org/plugin/ai-provider-for-google.zip" ],
+			"config": {
+				"GOOGLE_API_KEY": "fake-key-for-tests-only"
+			}
+		}
 	}
 }
